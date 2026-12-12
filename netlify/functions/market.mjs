@@ -12,13 +12,15 @@ export default async () => {
     });
     if (!response.ok) throw new Error(`NSE returned HTTP ${response.status}`);
     const payload = await response.json();
-    const wanted = new Set(["NIFTY 50", "NIFTY NEXT 50", "NIFTY BANK", "NIFTY 100", "NIFTY 200", "NIFTY 500", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250", "NIFTY IT", "NIFTY PHARMA"]);
-    const rows = (payload.data || []).filter((row) => wanted.has(String(row.index || "").toUpperCase())).map((row) => ({
+    
+    const rows = (payload.data || []).map((row) => ({
       name: row.index,
+      family: /BANK|IT|PHARMA|AUTO|FMCG|METAL|REALTY|MEDIA|ENERGY|HEALTHCARE|OIL|FINANCIAL/i.test(row.index || "") ? "Sector" : /MIDCAP|SMALLCAP|MICROCAP/i.test(row.index || "") ? "Market cap" : /MOMENTUM|QUALITY|VALUE|LOW VOLATILITY|ALPHA|EQUAL WEIGHT/i.test(row.index || "") ? "Factor" : /DEFENCE|INDIA|PSU|HOUSING|CONSUMPTION|MANUFACTURING/i.test(row.index || "") ? "Thematic" : /NIFTY (50|100|200|500|NEXT)/i.test(row.index || "") ? "Broad market" : "Other",
       value: Number(row.last),
       change: Number(row.percentChange),
       pe: row.pe == null || row.pe === "-" ? null : Number(row.pe),
       pb: row.pb == null || row.pb === "-" ? null : Number(row.pb),
+      dividendYield: row.dy == null || row.dy === "-" ? null : Number(row.dy),
       date: row.timeStamp || row.timestamp || null
     }));
     return Response.json({ status: "ok", source: "NSE India", fetchedAt: new Date().toISOString(), data: rows }, { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=600" } });
