@@ -3,10 +3,10 @@ export default async (request) => {
   const query = (url.searchParams.get("q") || "").trim();
   if (query.length < 2) return Response.json({ status: "error", message: "Enter at least two characters.", data: [] }, { status: 400 });
   try {
-    const response = await fetch(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(10000) });
+    const response = await fetch(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(query)}`, { signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`MFAPI returned HTTP ${response.status}`);
     const schemes = await response.json();
-    const matches = (Array.isArray(schemes) ? schemes : []).slice(0, 8);
+    const matches = (Array.isArray(schemes) ? schemes : []).slice(0, 5);
     const results = await Promise.all(matches.map(async (scheme) => {
       try {
         const navResponse = await fetch(`https://api.mfapi.in/mf/${scheme.schemeCode}/latest`, { signal: AbortSignal.timeout(10000) });
