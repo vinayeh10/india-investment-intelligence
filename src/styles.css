@@ -5,3 +5,33 @@
 
 /* Live data integration */
 .live-panel{margin:18px 0 26px}.live-feed-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.live-feed-grid>div{min-width:0}.live-feed-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.live-index-list,.fund-result-list{display:flex;flex-direction:column;gap:0}.live-index-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border,#26354a);font-size:12px}.live-index-row span{color:var(--muted,#9aa8bb)}.live-index-row b{font-variant-numeric:tabular-nums}.live-index-row em{font-style:normal;font-size:11px;font-weight:700}.positive{color:#48b89b}.negative{color:#ef7777}.live-muted{display:block;color:var(--muted,#9aa8bb);font-size:11px;line-height:1.5;margin:10px 0}.live-error{color:#ef9999;font-size:12px;line-height:1.5}.fund-search{display:flex;gap:8px;margin-bottom:10px}.fund-search input{min-width:0;flex:1;background:#0c1522;border:1px solid #29384c;border-radius:8px;padding:10px;color:#edf3fb;font:inherit}.fund-search .btn{white-space:nowrap}.fund-result{padding:10px 0;border-bottom:1px solid var(--border,#26354a);display:flex;flex-direction:column;gap:4px}.fund-result b{font-size:12px;line-height:1.4}.fund-result span{font-size:13px;font-weight:700;color:#8db5ff}.fund-result span small,.fund-result>small{font-size:10px;color:var(--muted,#9aa8bb);font-weight:400}.live-disclaimer{margin-top:16px;padding-top:12px;border-top:1px solid var(--border,#26354a);font-size:10px;line-height:1.5;color:var(--muted,#9aa8bb)}@media(max-width:760px){.live-feed-grid{grid-template-columns:1fr}.live-feed-grid>div+div{border-top:1px solid var(--border,#26354a);padding-top:16px}.live-index-row{grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.fund-search .btn{padding:9px 10px}}
+
+/* Expanded research workspace */
+.advanced-input{background:#0c1522;border:1px solid #29384c;border-radius:8px;padding:10px 12px;color:#edf3fb;font:inherit;min-width:0}
+.toolbar>.advanced-input{flex:1;max-width:420px}
+.scheme-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.scheme-option{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:#101c2b;border:1px solid #26364b;border-radius:8px;padding:12px;color:#e8eef7;cursor:pointer}
+.scheme-option.selected{border-color:#6d9ef5;background:#172842}
+.scheme-option span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.scheme-option b{font-size:11px;line-height:1.45}
+.scheme-option small{font-size:9px;color:#8394aa}
+.scheme-option strong{white-space:nowrap;color:#8eb2ff;font-size:12px}
+.analytics-panel{margin-top:14px}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+.analytics-stat{background:#111e2e;border:1px solid #26364b;border-radius:8px;padding:13px;min-width:0}
+.analytics-stat small{display:block;color:#8191a7;font-size:9px;margin-bottom:8px}
+.analytics-stat b{font:700 16px Manrope;color:#e8eef7;overflow-wrap:anywhere}
+.portfolio-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:18px}
+.portfolio-form label{display:flex;flex-direction:column;gap:7px;color:#91a0b5;font-size:9px}
+.portfolio-form .btn{height:37px;white-space:nowrap}
+.portfolio-summary{margin:13px 0}
+.holding-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid #26364b}
+.holding-row>div:first-child{min-width:0}
+.holding-row b{display:block;font-size:11px;overflow-wrap:anywhere}
+.holding-row small{display:block;color:#8392a8;font-size:9px;margin-top:5px}
+.holding-row>div:nth-child(2){text-align:right}
+.advanced-table{margin-top:14px}
+.planner-form>label{display:block;color:#93a2b5;font-size:10px;margin:16px 0 7px}
+.planner-form>input[type=range]{width:100%;accent-color:#6d9ef5}
+@media(max-width:900px){.analytics-grid{grid-template-columns:repeat(2,1fr)}.portfolio-form{grid-template-columns:1fr 1fr}.portfolio-form .btn{grid-column:1/-1;justify-content:center}}
+@media(max-width:560px){.analytics-grid{grid-template-columns:1fr 1fr}.scheme-option{align-items:flex-start;flex-direction:column}.portfolio-form{grid-template-columns:1fr}.portfolio-form .btn{grid-column:auto}.holding-row{grid-template-columns:1fr auto}.holding-row>div:nth-child(2){text-align:left}.holding-row>.text-btn{grid-column:1/-1;justify-self:start}}
