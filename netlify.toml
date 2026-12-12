@@ -12,3 +12,8 @@
   from = "/api/funds"
   to = "/.netlify/functions/funds"
   status = 200
+
+[[redirects]]
+  from = "/api/fund-history"
+  to = "/.netlify/functions/fund-history"
+  status = 200
