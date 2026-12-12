@@ -1,5 +1,5 @@
 const parseDate = (value) => { const [day, month, year] = String(value || "").split("-").map(Number); return day && month && year ? new Date(year, month - 1, day).getTime() : 0; };
-const nearest = (rows, target) => rows.find((row) => parseDate(row.date) <= target) || rows[rows.length - 1];
+const nearest = (rows, target) => rows.find((row) => parseDate(row.date) <= target) || null;
 const pct = (value) => Number.isFinite(value) ? Number((value * 100).toFixed(2)) : null;
 export default async (request) => {
   const url = new URL(request.url);
