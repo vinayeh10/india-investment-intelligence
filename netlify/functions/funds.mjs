@@ -16,7 +16,7 @@ export default async (request) => {
         return { schemeCode: scheme.schemeCode, schemeName: scheme.schemeName, nav: latest ? Number(latest.nav) : null, navDate: latest?.date || null, fundHouse: payload.meta?.fund_house || null, category: payload.meta?.scheme_category || null };
       } catch { return { ...scheme, nav: null, navDate: null }; }
     }));
-    return Response.json({ status: "ok", source: "MFAPI.in (AMFI NAV data)", fetchedAt: new Date().toISOString(), data: results }, { headers: { "Cache-Control": "public, max-age=900, stale-while-revalidate=1800" } });
+    const toDate = (value) => { const [day, month, year] = String(value || '').split('-').map(Number); return year && month && day ? new Date(year, month - 1, day).getTime() : 0; };\n    results.sort((a, b) => toDate(b.navDate) - toDate(a.navDate));\n    return Response.json({ status: "ok", source: "MFAPI.in (AMFI NAV data)", fetchedAt: new Date().toISOString(), data: results }, { headers: { "Cache-Control": "public, max-age=900, stale-while-revalidate=1800" } });
   } catch (error) {
     return Response.json({ status: "error", source: "MFAPI.in", message: error.message, data: [] }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }
